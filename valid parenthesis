@@ -1,0 +1,34 @@
+class Solution {
+    public boolean isValid(String s) {
+     Stack<Character> stack = new Stack<>();
+
+        for (char ch : s.toCharArray()) {
+
+            // Opening symbols
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            }
+
+            // Closing symbols
+            else if (ch == ')' || ch == '}' || ch == ']') {
+
+                // If no opening symbol
+                if (stack.isEmpty()) {
+                    return false;
+                }
+
+                char top = stack.pop();
+
+                // Check matching
+                if ((ch == ')' && top != '(') ||
+                    (ch == '}' && top != '{') ||
+                    (ch == ']' && top != '[')) {
+                    return false;
+                }
+            }
+        }
+
+        // Stack should be empty at end
+        return stack.isEmpty();
+}
+}
